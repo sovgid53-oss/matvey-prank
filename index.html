@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090014"><title>Секретное сообщение</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;}body{min-height:100svh;overflow:hidden;display:grid;place-items:center;padding:14px;color:#fff;background:#090014;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+.bg{position:fixed;inset:-30%;z-index:-3;background:radial-gradient(circle at 20% 30%,#ff00a8 0 2px,transparent 3px),radial-gradient(circle at 75% 65%,#00eaff 0 2px,transparent 3px),conic-gradient(#1c003a,#3c005e,#071b4b,#40002e,#1c003a);background-size:80px 80px,110px 110px,100% 100%;animation:spin 16s linear infinite}
+.glow{position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse,transparent 10%,#05000c 85%);pointer-events:none}
+.scan{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.1;background:repeating-linear-gradient(0deg,transparent 0 4px,#fff 5px,transparent 6px 9px)}
+.card{width:min(920px,100%);text-align:center;padding:clamp(24px,6vw,64px) 18px;border:1px solid #ffffff55;border-radius:26px;background:linear-gradient(145deg,#ffffff1c,#ffffff08);box-shadow:0 0 35px #ff20d455,inset 0 0 35px #23dfff18;backdrop-filter:blur(10px);animation:enter .9s ease both}
+.eyebrow{font-weight:900;letter-spacing:.18em;color:#21f6ff;font-size:clamp(11px,2.4vw,15px)}h1{margin:20px 0 12px;line-height:.98;font-size:clamp(50px,13vw,116px);font-weight:1000;letter-spacing:-.06em;color:white;text-shadow:3px 3px #ff2bd6,-3px -3px #21f6ff,0 0 25px #ff2bd6;animation:wobble 2.8s ease-in-out infinite,hue 2s alternate infinite;overflow-wrap:anywhere}
+.sub{font-size:clamp(15px,3.8vw,22px);color:#e8dfff;margin:0 auto 28px;max-width:620px}.emoji{font-size:clamp(34px,8vw,60px);display:inline-block;animation:bounce 1s ease-in-out infinite}
+button{border:0;border-radius:999px;padding:15px 26px;min-height:52px;background:linear-gradient(90deg,#ff2bd6,#8d42ff,#21f6ff);color:white;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 0 24px #ff2bd677}
+.tiny{margin-top:18px;font-size:12px;color:#b9afd0}.burst{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}.piece{position:absolute;top:-12vh;width:10px;height:18px;border-radius:3px;animation:fall var(--dur) linear forwards}.stamp{position:fixed;font-size:clamp(24px,7vw,64px);font-weight:1000;color:white;text-shadow:0 0 12px #ff2bd6,0 0 26px #21f6ff;opacity:0;pointer-events:none}.stamp.show{animation:stamp .9s ease-out forwards}
+@keyframes spin{to{transform:rotate(360deg) scale(1.08)}}@keyframes enter{from{opacity:0;transform:translateY(30px) scale(.93)}to{opacity:1;transform:none}}@keyframes wobble{0%,100%{transform:rotate(-1deg) scale(1)}50%{transform:rotate(1deg) scale(1.035)}}@keyframes hue{to{filter:hue-rotate(35deg)}}@keyframes bounce{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-12px) rotate(8deg)}}@keyframes fall{to{transform:translate3d(var(--drift),115vh,0) rotate(700deg);opacity:.2}}@keyframes stamp{0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(-15deg)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotate(8deg)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.5)}}
+@media(max-width:480px){.card{border-radius:20px}button{width:100%;max-width:300px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style></head><body>
+<div class="bg"></div><div class="glow"></div><div class="scan"></div><div class="burst" id="burst"></div>
+<main class="card"><div class="eyebrow">⚠ СИСТЕМНОЕ УВЕДОМЛЕНИЕ ⚠</div><div class="emoji">🚨😎🚨</div>
+<h1>МАТВЕЙ<br>ЛОХ</h1>
+<p class="sub">Система провела проверку и обнаружила критический уровень лоховства. Поздравляем, ты — легенда! 🏆</p>
+<button id="again" type="button">ПОВТОРИТЬ ЭТОТ ПОЗОР ↻</button>
+<div class="tiny">Это дружеский пранк ❤️ Сайт не собирает никаких данных.</div></main><div class="stamp" id="stamp">МАТВЕЙ ЛОХ 😂</div>
+<script>
+(()=>{const burst=document.getElementById('burst'),stamp=document.getElementById('stamp'),colors=['#ff2bd6','#21f6ff','#fff36a','#fff','#9d65ff'];
+function confetti(){burst.innerHTML='';for(let i=0;i<90;i++){const p=document.createElement('i');p.className='piece';p.style.left=Math.random()*100+'vw';p.style.background=colors[i%colors.length];p.style.setProperty('--dur',(2.5+Math.random()*3)+'s');p.style.setProperty('--drift',(Math.random()*220-110)+'px');p.style.animationDelay=Math.random()*1.1+'s';burst.appendChild(p)}stamp.classList.remove('show');void stamp.offsetWidth;stamp.style.left=(15+Math.random()*70)+'%';stamp.style.top=(18+Math.random()*64)+'%';stamp.classList.add('show')}
+document.getElementById('again').addEventListener('click',confetti);window.addEventListener('load',()=>setTimeout(confetti,250));})();
+</script></body></html>
